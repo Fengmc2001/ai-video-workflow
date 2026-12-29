@@ -44,7 +44,8 @@ def build(video, english_video, output):
             for language, source, name, expected in versions
         ],
         "languages": ["en", "zh-CN"],
-        "pages": ["index.html"],
+        "pages": ["index.html", "play.html"],
+        "subtitles": {"en": ["en.vtt", "ja.vtt"]},
     }
     (output / "showcase-manifest.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n"

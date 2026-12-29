@@ -16,6 +16,11 @@ def main(argv=None):
     a.add_argument("--title", default="我的动画短片")
     a = sp.add_parser("check", help="Check character, dialogue and shot references.")
     a.add_argument("project")
+    a = sp.add_parser("captions", help="Build WebVTT from timed dialogue.")
+    a.add_argument("script", help="JSON list with id, text, start and end in seconds")
+    a.add_argument("--duration", required=True, help="Film duration in seconds")
+    a.add_argument("--translation", help="Optional JSON mapping of cue IDs to translated text")
+    a.add_argument("--output", required=True, help="New .vtt file")
     a = sp.add_parser("prompts", help="Export prompts and reference upload lists.")
     a.add_argument("project")
     a.add_argument("--output", required=True)
@@ -73,6 +78,10 @@ def main(argv=None):
                 result = check_project(args.project)
             else:
                 result = export_prompts(args.project, args.output)
+        elif args.command == "captions":
+            from .captions import export_vtt
+
+            result = export_vtt(args.script, args.duration, args.output, args.translation)
         elif args.command == "inspect":
             result = verify(args.input, args.fps, args.decode, args.frames)
         elif args.command == "watermark":
