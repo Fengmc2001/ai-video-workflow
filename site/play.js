@@ -55,7 +55,7 @@ function transcript() {
 function useLanguage(next) {
   lang = next;
   document.documentElement.lang = lang;
-  say("meta","英語吹き替え・日本語字幕　/　52秒","English dub and subtitles　/　52 seconds");
+  say("meta","52秒","52 sec");
   say("title","電動自転車、もう乗っていい？","The e-bike debate");
   document.title = byId("title").textContent + " · Fengmc";
   say("description","自転車で毎日通うのはもう疲れた。放課後の帰り道、リン・ハオのひと言から、友だち3人の議論が始まります。","Lin Hao is tired of cycling to school. On the walk home, a casual remark sparks a debate between three friends.");
@@ -66,7 +66,7 @@ function useLanguage(next) {
   say("making","映像をそのままに、声と字幕を替える","Two soundtracks, one cut");
   say("process","中国語版と英語版で同じ映像を使い、英語の台詞8本に開始・終了時刻を付けました。日英の字幕は共通の台詞 ID で対応付けています。右上で言語を切り替えても、再生位置は変わりません。","I kept the same picture for both soundtracks and timed eight lines of English dialogue. The Japanese and English subtitles share the same cue IDs, so you can change languages without losing your place.");
   say("source","制作手順と Python コード ↗","Production notes and Python code ↗");
-  say("compare","超解像の前後を見比べる ↗","Compare frames before and after upscaling ↗");
+  say("compare","超解像処理の前後を見比べる ↗","Compare frames before and after upscaling ↗");
   byId("source").href = "https://github.com/Fengmc2001/ai-video-workflow" + (lang === "en" ? "/blob/main/README.en.md" : "");
   byId("quality").href = "play.html?lang=" + lang + "&quality=" + (full ? "preview" : "full");
   switches.forEach(btn => btn.setAttribute("aria-pressed",String(btn.dataset.lang === lang)));
